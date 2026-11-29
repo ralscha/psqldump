@@ -305,6 +305,15 @@ func runAll(ctx context.Context, opts options) error {
 		return fmt.Errorf("compose: %w", err)
 	}
 
+	var total int64
+	for _, name := range []string{dumpPath, composePath, filepath.Join(opts.outDir, docker.DockerfileName), filepath.Join(opts.outDir, docker.DockerignoreName)} {
+		info, err := os.Stat(name)
+		if err != nil {
+			return fmt.Errorf("measure restore file %s: %w", name, err)
+		}
+		total += info.Size()
+	}
+	fmt.Printf("Combined restore files: %d bytes\n", total)
 	fmt.Printf("\nAll done! Portable dump, build recipe, and compose file are at: %s\nRun 'docker compose -f %s up -d --build' to start.\n",
 		opts.outDir, composePath)
 	return nil

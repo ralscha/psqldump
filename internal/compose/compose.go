@@ -64,6 +64,7 @@ func Generate(cfg Config) (string, error) {
     image: %s
     restart: unless-stopped
     environment:
+      PGDATA: /var/lib/postgresql/data
       POSTGRES_DB: %s
       POSTGRES_USER: %s
       POSTGRES_PASSWORD: %s

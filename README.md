@@ -78,6 +78,8 @@ cd out
 docker compose up -d --build
 ```
 
+The generated Compose file explicitly sets `PGDATA` to its named volume mount. If you already run a bundle generated for PostgreSQL 18 or newer, back up the running database and check its data directory before replacing that Compose file. Earlier bundles could store the active cluster in an anonymous volume.
+
 Compose rebuilds the custom image from the files in that directory, so it does not depend on the source computer's local Docker image. The destination needs network access to pull the versioned official `postgres` base image if it is not already cached.
 
 ## Flags

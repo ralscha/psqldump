@@ -34,6 +34,8 @@ func TestGenerateWritesExternalPortAndQuotedEnvironment(t *testing.T) {
 	content := string(contentBytes)
 
 	for _, want := range []string{
+		`PGDATA: /var/lib/postgresql/data`,
+		`pgdata:/var/lib/postgresql/data`,
 		`build:`,
 		`context: .`,
 		`dockerfile: "psqldump.Dockerfile"`,
